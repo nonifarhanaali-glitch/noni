@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggota Keluarga - Silsilah Keluarga</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Anggota Keluarga</h1>
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="tree.html">Pohon Silsilah</a>
+            <a href="admin.html" id="adminLink" style="display:none;">Admin</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari anggota keluarga..." onkeyup="filterMembers()">
+            <select id="statusFilter" onchange="filterMembers()">
+                <option value="">Semua Status</option>
+                <option value="hidup">Hidup</option>
+                <option value="meninggal">Meninggal</option>
+            </select>
+            <select id="genderFilter" onchange="filterMembers()">
+                <option value="">Semua Gender</option>
+                <option value="M">Laki-laki</option>
+                <option value="F">Perempuan</option>
+            </select>
+        </div>
+
+        <div id="memberGrid" class="member-grid">
+            <!-- Cards akan dimuat di sini -->
+        </div>
+    </main>
+
+    <!-- Modal untuk detail anggota -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div class="modal-header">
+                <img id="modalPhoto" src="" alt="Foto" class="modal-photo">
+                <div class="modal-info">
+                    <h2 id="modalName"></h2>
+                    <div id="modalStatus" class="status-badge"></div>
+                </div>
+            </div>
+            <div id="modalDetails" class="modal-details">
+                <!-- Detail akan dimuat di sini -->
+            </div>
+            <div class="modal-actions">
+                <button id="whatsappBtn" class="btn btn-primary" onclick="openWhatsApp()">Hubungi via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/family.js"></script>
+</body>
+</html>ℼ佄呃偙⁅瑨汭ാ㰊瑨汭氠湡㵧椢≤ാ㰊敨摡ാ †㰠敭慴挠慨獲瑥∽呕ⵆ∸ാ †㰠敭慴渠浡㵥瘢敩灷牯≴挠湯整瑮∽楷瑤㵨敤楶散眭摩桴‬湩瑩慩⵬捳污㵥⸱∰ാ †㰠楴汴㹥楓獬汩桡䬠汥慵杲⁡‭慄瑦牡䄠杮潧慴⼼楴汴㹥਍††氼湩⁫敲㵬猢祴敬桳敥≴栠敲㵦挢獳猯祴敬⹳獣≳ാ †㰠瑳汹㹥਍††††献慥捲⵨楦瑬牥笠਍††††††慭杲湩›〲硰〠഻ †††††搠獩汰祡›汦硥഻ †††††朠灡›〱硰഻ †††††映敬⵸牷灡›牷灡഻ †††素਍††††献慥捲⵨楦瑬牥椠灮瑵‬献慥捲⵨楦瑬牥猠汥捥⁴ൻ †††††瀠摡楤杮›瀸㭸਍††††††潢摲牥›瀱⁸潳楬⁤搣摤഻ †††††戠牯敤⵲慲楤獵›瀴㭸਍††††ൽ †††⸠敭扭牥札楲⁤ൻ †††††搠獩汰祡›牧摩഻ †††††朠楲ⵤ整灭慬整挭汯浵獮›敲数瑡愨瑵ⵯ楦汬‬業浮硡㈨〵硰‬昱⥲㬩਍††††††慧㩰㈠瀰㭸਍††††††慭杲湩琭灯›〲硰഻ †††素਍††††洮浥敢⵲慣摲笠਍††††††潢摲牥›瀱⁸潳楬⁤搣摤഻ †††††戠牯敤⵲慲楤獵›瀸㭸਍††††††慰摤湩㩧ㄠ瀵㭸਍††††††慢正牧畯摮›桷瑩㭥਍††††††潢⵸桳摡睯›‰瀲⁸瀴⁸杲慢〨〬〬〬ㄮ㬩਍††††††畣獲牯›潰湩整㭲਍††††††牴湡楳楴湯›牴湡晳牯⁭⸰猲഻ †††素਍††††洮浥敢⵲慣摲栺癯牥笠਍††††††牴湡晳牯㩭琠慲獮慬整⡙㈭硰㬩਍††††††潢⵸桳摡睯›‰瀴⁸瀸⁸杲慢〨〬〬〬ㄮ⤵഻ †††素਍††††洮浥敢⵲桰瑯⁯ൻ †††††眠摩桴›〸硰഻ †††††栠楥桧㩴㠠瀰㭸਍††††††潢摲牥爭摡畩㩳㔠┰഻ †††††漠橢捥⵴楦㩴挠癯牥഻ †††††洠牡楧⵮潢瑴浯›〱硰഻ †††素਍††††洮浥敢⵲慮敭笠਍††††††潦瑮眭楥桧㩴戠汯㭤਍††††††慭杲湩戭瑯潴㩭㔠硰഻ †††素਍††††洮浥敢⵲湩潦笠਍††††††潦瑮猭穩㩥ㄠ瀴㭸਍††††††潣潬㩲⌠㘶㬶਍††††ൽ †††⸠潭慤⁬ൻ †††††搠獩汰祡›潮敮഻ †††††瀠獯瑩潩㩮映硩摥഻ †††††稠椭摮硥›〱〰഻ †††††氠晥㩴〠഻ †††††琠灯›㬰਍††††††楷瑤㩨ㄠ〰㬥਍††††††敨杩瑨›〱┰഻ †††††戠捡杫潲湵ⵤ潣潬㩲爠执⡡ⰰⰰⰰ⸰⤵഻ †††素਍††††洮摯污挭湯整瑮笠਍††††††慢正牧畯摮挭汯牯›桷瑩㭥਍††††††慭杲湩›┵愠瑵㭯਍††††††慰摤湩㩧㈠瀰㭸਍††††††潢摲牥爭摡畩㩳㠠硰഻ †††††眠摩桴›〸㬥਍††††††慭⵸楷瑤㩨㘠〰硰഻ †††††洠硡栭楥桧㩴㠠┰഻ †††††漠敶晲潬⵷㩹愠瑵㭯਍††††ൽ †††⸠汣獯⁥ൻ †††††挠汯牯›愣慡഻ †††††映潬瑡›楲桧㭴਍††††††潦瑮猭穩㩥㈠瀸㭸਍††††††潦瑮眭楥桧㩴戠汯㭤਍††††††畣獲牯›潰湩整㭲਍††††ൽ †††⸠汣獯㩥潨敶⁲ൻ †††††挠汯牯›汢捡㭫਍††††ൽ †††⸠敤慴汩札楲⁤ൻ †††††搠獩汰祡›牧摩഻ †††††朠楲ⵤ整灭慬整挭汯浵獮›昱⁲昱㭲਍††††††慧㩰ㄠ瀰㭸਍††††††慭杲湩琭灯›㔱硰഻ †††素਍††††搮瑥楡⵬瑩浥笠਍††††††慭杲湩戭瑯潴㩭ㄠ瀰㭸਍††††ൽ †††⸠敤慴汩氭扡汥笠਍††††††潦瑮眭楥桧㩴戠汯㭤਍††††††潣潬㩲⌠㌳㬳਍††††ൽ †††⸠敤慴汩瘭污敵笠਍††††††潣潬㩲⌠㘶㬶਍††††ൽ †㰠猯祴敬ാ㰊栯慥㹤਍戼摯㹹਍††格慥敤㹲਍††††格㸱慄瑦牡䄠杮潧慴䬠汥慵杲㱡栯㸱਍††††渼癡ാ †††††㰠⁡牨晥∽湩敤⹸瑨汭㸢敂慲摮㱡愯ാ †††††㰠⁡牨晥∽慤桳潢牡⹤瑨汭㸢慄桳潢牡㱤愯ാ †††††㰠⁡牨晥∽牴敥栮浴≬倾桯湯匠汩楳慬㱨愯ാ †††††㰠⁡牨晥∽摡業⹮瑨汭•摩∽摡業䱮湩≫猠祴敬∽楤灳慬㩹潮敮∻䄾浤湩⼼㹡਍††††⼼慮㹶਍††⼼敨摡牥ാ †㰠慭湩ാ †††㰠楤⁶汣獡㵳猢慥捲⵨楦瑬牥㸢਍††††††椼灮瑵琠灹㵥琢硥≴椠㵤猢慥捲䥨灮瑵•汰捡桥汯敤㵲䌢牡⁩慮慭⸮∮ാ †††††㰠敳敬瑣椠㵤朢湥牥瑡潩䙮汩整≲ാ †††††††㰠灯楴湯瘠污敵∽㸢敓畭⁡敇敮慲楳⼼灯楴湯ാ †††††††㰠灯楴湯瘠污敵∽∱䜾湥牥獡⁩㰱漯瑰潩㹮਍††††††††漼瑰潩⁮慶畬㵥㈢㸢敇敮慲楳㈠⼼灯楴湯ാ †††††††㰠灯楴湯瘠污敵∽∳䜾湥牥獡⁩㰳漯瑰潩㹮਍††††††††漼瑰潩⁮慶畬㵥㐢㸢敇敮慲楳㐠⼼灯楴湯ാ †††††††㰠灯楴湯瘠污敵∽∵䜾湥牥獡⁩⬵⼼灯楴湯ാ †††††㰠猯汥捥㹴਍††††††猼汥捥⁴摩∽瑳瑡獵楆瑬牥㸢਍††††††††漼瑰潩⁮慶畬㵥∢匾浥慵匠慴畴㱳漯瑰潩㹮਍††††††††漼瑰潩⁮慶畬㵥栢摩灵㸢楈畤㱰漯瑰潩㹮਍††††††††漼瑰潩⁮慶畬㵥洢湥湩杧污㸢敍楮杮慧㱬漯瑰潩㹮਍††††††⼼敳敬瑣ാ †††㰠搯癩ാ †††㰠楤⁶摩∽敭扭牥片摩•汣獡㵳洢浥敢⵲牧摩㸢਍††††††ℼⴭ䌠牡獤愠慫⁮楤獩⁩汯桥䨠癡卡牣灩⁴ⴭാ †††㰠搯癩ാ †††㰠楤⁶摩∽敭獳条≥㰾搯癩ാ †㰠洯楡㹮਍਍††ℼⴭ䴠摯污甠瑮歵搠瑥楡⁬ⴭാ †㰠楤⁶摩∽敤慴汩潍慤≬挠慬獳∽潭慤≬ാ †††㰠楤⁶汣獡㵳洢摯污挭湯整瑮㸢਍††††††猼慰⁮汣獡㵳挢潬敳㸢琦浩獥㰻猯慰㹮਍††††††搼癩挠慬獳∽敭扭牥搭瑥楡⵬敨摡牥㸢਍††††††††椼杭椠㵤洢摯污桐瑯≯猠捲∽•污㵴䘢瑯≯挠慬獳∽敭扭牥瀭潨潴氭牡敧㸢਍††††††††搼癩挠慬獳∽敭扭牥椭普ⵯ慬杲≥ാ †††††††††㰠㉨椠㵤洢摯污慎敭㸢⼼㉨ാ †††††††††㰠楤⁶摩∽潭慤卬慴畴≳挠慬獳∽瑳瑡獵戭摡敧㸢⼼楤㹶਍††††††††††戼瑵潴⁮摩∽桷瑡慳灰瑂≮挠慬獳∽桷瑡慳灰戭湴•瑳汹㵥搢獩汰祡渺湯㭥㸢鿰겒䠠扵湵楧瘠慩圠慨獴灁㱰戯瑵潴㹮਍††††††††⼼楤㹶਍††††††⼼楤㹶਍††††††搼癩椠㵤洢摯污敄慴汩≳挠慬獳∽敤慴汩札楲≤ാ †††††††㰠ⴡ‭敄慴汩愠慫⁮楤獩⁩汯桥䨠癡卡牣灩⁴ⴭാ †††††㰠搯癩ാ †††㰠搯癩ാ †㰠搯癩ാഊ †㰠捳楲瑰猠捲∽獪是物扥獡ⵥ潣普杩樮≳㰾猯牣灩㹴਍††猼牣灩⁴牳㵣樢⽳捳楲瑰樮≳㰾猯牣灩㹴਍††猼牣灩⁴牳㵣樢⽳慦業祬樮≳㰾猯牣灩㹴਍⼼潢祤ാ㰊栯浴㹬

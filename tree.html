@@ -1,0 +1,58 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/treant-js@1.0/Treant.css">
+<script src="https://cdn.jsdelivr.net/npm/raphael/raphael.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/treant-js@1.0/Treant.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pohon Silsilah - Silsilah Keluarga</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        .node circle {
+            fill: #fff;
+            stroke: steelblue;
+            stroke-width: 3px;
+        }
+        .node text {
+            font: 12px sans-serif;
+        }
+        .link {
+            fill: none;
+            stroke: #ccc;
+            stroke-width: 2px;
+        }
+        #familyTree {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #ddd;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <body>
+
+  <h2>Pohon Silsilah Keluarga</h2>
+
+  <!-- TREE -->
+  <div id="tree-container"></div>
+
+  <!-- MODAL (TARUH DI SINI) -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span id="close">&times;</span>
+      <img id="modal-img" width="80">
+      <h3 id="modal-name"></h3>
+      <p id="modal-status"></p>
+      <a id="modal-wa" target="_blank">Chat WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- SCRIPT -->
+  <script src="js/tree.js"></script>
+
+</body>
+</html>

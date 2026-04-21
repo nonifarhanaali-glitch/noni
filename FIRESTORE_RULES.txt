@@ -1,0 +1,103 @@
+// FIRESTORE SECURITY RULES
+// Copy semua konten ini ke Firebase Console > Firestore > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Function helper untuk cek role
+    function isAdmin() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function isCreator(creatorId) {
+      return request.auth.uid == creatorId;
+    }
+    
+    // =========================================
+    // USERS COLLECTION RULES
+    // =========================================
+    match /users/{userId} {
+      // READ: User bisa baca data sendiri, atau admin bisa baca semua
+      allow read: if request.auth != null && 
+                     (isOwner(userId) || isAdmin());
+      
+      // CREATE: User bisa create account mereka sendiri (saat signup)
+      // Hanya bisa set role 'user' (tidak bisa self-appoint admin)
+      allow create: if request.auth != null && 
+                       isOwner(userId) &&
+                       request.resource.data.role == 'user';
+      
+      // UPDATE: User bisa update data sendiri, admin bisa update siapa saja
+      allow update: if request.auth != null && 
+                       (isOwner(userId) || isAdmin());
+      
+      // DELETE: Dilarang (data user tidak boleh dihapus)
+      allow delete: if false;
+    }
+    
+    // =========================================
+    // KELUARGA COLLECTION RULES
+    // =========================================
+    match /keluarga/{keluargaId} {
+      
+      // READ: Semua user terautentikasi bisa baca
+      // (bisa restrict per user jika diperlukan privacy)
+      allow read: if request.auth != null;
+      
+      // CREATE: User terautentikasi bisa create, createdBy harus currentUser
+      allow create: if request.auth != null &&
+                       request.resource.data.createdBy == request.auth.uid &&
+                       request.resource.data.keys().hasAll(['nama', 'gender', 'generasi_level', 'status_keluarga']);
+      
+      // UPDATE: Bisa diupdate oleh creator atau admin
+      allow update: if request.auth != null &&
+                       (isCreator(resource.data.createdBy) || isAdmin());
+      
+      // DELETE: Hanya admin yang bisa delete
+      allow delete: if request.auth != null && isAdmin();
+      
+      // Subcollection untuk foto/dokumen (optional)
+      match /dokumen/{dokumenId} {
+        allow read: if request.auth != null;
+        allow create: if request.auth != null;
+        allow update: if request.auth != null &&
+                         (isCreator(resource.data.createdBy) || isAdmin());
+        allow delete: if request.auth != null && isAdmin();
+      }
+    }
+    
+    // =========================================
+    // PERNIKAHAN COLLECTION RULES
+    // =========================================
+    match /pernikahan/{pernikahanId} {
+      
+      // READ: Semua user terautentikasi bisa baca
+      allow read: if request.auth != null;
+      
+      // CREATE: User terautentikasi bisa create
+      allow create: if request.auth != null &&
+                       request.resource.data.createdBy == request.auth.uid &&
+                       request.resource.data.keys().hasAll(['suami_id', 'istri_id', 'status_pernikahan']);
+      
+      // UPDATE: Bisa diupdate oleh creator atau admin
+      allow update: if request.auth != null &&
+                       (isCreator(resource.data.createdBy) || isAdmin());
+      
+      // DELETE: Hanya admin yang bisa delete
+      allow delete: if request.auth != null && isAdmin();
+    }
+    
+    // =========================================
+    // DEFAULT RULES (DENY ALL)
+    // =========================================
+    // Semua akses lain dilarang
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Silsilah Keluarga</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>Panel Admin - Input Data Keluarga</h1>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="family.html">Anggota Keluarga</a>
+            <a href="tree.html">Pohon Silsilah</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </nav>
+    </header>
+    <main>
+        <form id="familyForm" class="admin-form">
+            <h2>Tambah/Edit Anggota Keluarga</h2>
+
+            <div class="form-group">
+                <label for="nama">Nama Lengkap *</label>
+                <input type="text" id="nama" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Jenis Kelamin *</label>
+                <select id="gender" required>
+                    <option value="">Pilih Jenis Kelamin</option>
+                    <option value="M">Laki-laki</option>
+                    <option value="F">Perempuan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="status_keluarga">Status Keluarga *</label>
+                <select id="status_keluarga" required>
+                    <option value="">Pilih Status</option>
+                    <option value="hidup">Hidup</option>
+                    <option value="meninggal">Meninggal</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ayah">Ayah</label>
+                <select id="ayah">
+                    <option value="">Pilih Ayah</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="ibu">Ibu</label>
+                <select id="ibu">
+                    <option value="">Pilih Ibu</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="pasangan">Pasangan</label>
+                <select id="pasangan">
+                    <option value="">Pilih Pasangan</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="no_wa">Nomor WhatsApp</label>
+                <input type="tel" id="no_wa" placeholder="628xxxxxxxxx">
+            </div>
+
+            <div class="form-group">
+                <label for="foto">Foto</label>
+                <input type="file" id="foto" accept="image/*">
+                <div id="photoPreview"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Simpan Data</button>
+            <button type="button" onclick="resetForm()" class="btn btn-secondary">Reset Form</button>
+        </form>
+
+        <div id="message" class="message"></div>
+    </main>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>ℼ佄呃偙⁅瑨汭ാ㰊瑨汭氠湡㵧椢≤ാ㰊敨摡ാ †㰠敭慴挠慨獲瑥∽呕ⵆ∸ാ †㰠敭慴渠浡㵥瘢敩灷牯≴挠湯整瑮∽楷瑤㵨敤楶散眭摩桴‬湩瑩慩⵬捳污㵥⸱∰ാ †㰠楴汴㹥摁業⁮‭湉異⁴慄慴䄠杮潧慴䬠汥慵杲㱡琯瑩敬ാ †㰠楬歮爠汥∽瑳汹獥敨瑥•牨晥∽獣⽳瑳汹獥挮獳㸢਍⼼敨摡ാ㰊潢祤ാ †㰠敨摡牥ാ †††㰠ㅨ倾湡汥䄠浤湩ⴠ䤠灮瑵䐠瑡⁡湁杧瑯⁡敋畬牡慧⼼ㅨാ †††㰠慮㹶਍††††††愼栠敲㵦椢摮硥栮浴≬䈾牥湡慤⼼㹡਍††††††愼栠敲㵦搢獡扨慯摲栮浴≬䐾獡扨慯摲⼼㹡਍††††††愼栠敲㵦琢敲⹥瑨汭㸢潐潨⁮楓獬汩桡⼼㹡਍††††††愼栠敲㵦⌢•摩∽潬潧瑵㸢潌潧瑵⼼㹡਍††††⼼慮㹶਍††⼼敨摡牥ാ †㰠慭湩ാ †††㰠敳瑣潩⁮摩∽摡業⵮潦浲㸢਍††††††格㸲慔扭桡䄠杮潧慴䬠汥慵杲⁡慂畲⼼㉨ാ †††††㰠潦浲椠㵤昢浡汩⵹敭扭牥昭牯≭ാ †††††††㰠楤⁶汣獡㵳昢牯⵭牧畯≰ാ †††††††††㰠慬敢⁬潦㵲渢浡≡举浡⁡敌杮慫㩰⼼慬敢㹬਍††††††††††椼灮瑵琠灹㵥琢硥≴椠㵤渢浡≡渠浡㵥渢浡≡爠煥極敲㹤਍††††††††⼼楤㹶਍††††††††搼癩挠慬獳∽潦浲札潲灵㸢਍††††††††††氼扡汥映牯∽敧摮牥㸢敊楮⁳敋慬業㩮⼼慬敢㹬਍††††††††††猼汥捥⁴摩∽敧摮牥•慮敭∽敧摮牥•敲畱物摥ാ †††††††††††㰠灯楴湯瘠污敵∽㸢楐楬⁨敊楮⁳敋慬業㱮漯瑰潩㹮਍††††††††††††漼瑰潩⁮慶畬㵥䴢㸢慌楫氭歡㱩漯瑰潩㹮਍††††††††††††漼瑰潩⁮慶畬㵥䘢㸢敐敲灭慵㱮漯瑰潩㹮਍††††††††††⼼敳敬瑣ാ †††††††㰠搯癩ാ †††††††㰠楤⁶汣獡㵳昢牯⵭牧畯≰ാ †††††††††㰠慬敢⁬潦㵲琢湡杧污江桡物㸢慔杮慧⁬慌楨㩲⼼慬敢㹬਍††††††††††椼灮瑵琠灹㵥搢瑡≥椠㵤琢湡杧污江桡物•慮敭∽慴杮慧彬慬楨≲ാ †††††††㰠搯癩ാ †††††††㰠楤⁶汣獡㵳昢牯⵭牧畯≰ാ †††††††††㰠慬敢⁬潦㵲猢慴畴彳敫畬牡慧㸢瑓瑡獵䠠摩灵㰺氯扡汥ാ †††††††††㰠敳敬瑣椠㵤猢慴畴彳敫畬牡慧•慮敭∽瑳瑡獵歟汥慵杲≡爠煥極敲㹤਍††††††††††††漼瑰潩⁮慶畬㵥栢摩灵㸢楈畤㱰漯瑰潩㹮਍††††††††††††漼瑰潩⁮慶畬㵥洢湥湩杧污㸢敍楮杮慧㱬漯瑰潩㹮਍††††††††††⼼敳敬瑣ാ †††††††㰠搯癩ാ †††††††㰠楤⁶汣獡㵳昢牯⵭牧畯≰ാ †††††††††㰠慬敢⁬潦㵲渢彯慷㸢潎潭⁲桗瑡䅳灰㰺氯扡汥ാ †††††††††㰠湩異⁴祴数∽整≬椠㵤渢彯慷•慮敭∽潮睟≡瀠慬散潨摬牥∽㘫㠲㈱㐳㘵㠷〹㸢਍††††††††⼼楤㹶਍††††††††搼癩挠慬獳∽潦浲札潲灵㸢਍††††††††††氼扡汥映牯∽潦潴㸢潆潴倠潲楦㩬⼼慬敢㹬਍††††††††††椼灮瑵琠灹㵥昢汩≥椠㵤昢瑯≯渠浡㵥昢瑯≯愠捣灥㵴椢慭敧⨯㸢਍††††††††⼼楤㹶਍††††††††搼癩挠慬獳∽潦浲札潲灵㸢਍††††††††††氼扡汥映牯∽祡桡㸢祁桡㰺氯扡汥ാ †††††††††㰠敳敬瑣椠㵤愢慹≨渠浡㵥愢慹≨ാ †††††††††††㰠灯楴湯瘠污敵∽㸢楐楬⁨祁桡⼼灯楴湯ാ †††††††††††㰠ⴡ‭灏楴湯⁳歡湡搠楩楳漠敬⁨慊慶捓楲瑰ⴠ㸭਍††††††††††⼼敳敬瑣ാ †††††††㰠搯癩ാ †††††††㰠楤⁶汣獡㵳昢牯⵭牧畯≰ാ †††††††††㰠慬敢⁬潦㵲椢畢㸢扉㩵⼼慬敢㹬਍††††††††††猼汥捥⁴摩∽扩≵渠浡㵥椢畢㸢਍††††††††††††漼瑰潩⁮慶畬㵥∢倾汩桩䤠畢⼼灯楴湯ാ †††††††††††㰠ⴡ‭灏楴湯⁳歡湡搠楩楳漠敬⁨慊慶捓楲瑰ⴠ㸭਍††††††††††⼼敳敬瑣ാ †††††††㰠搯癩ാ †††††††㰠楤⁶汣獡㵳昢牯⵭牧畯≰ാ †††††††††㰠慬敢⁬潦㵲瀢獡湡慧≮倾獡湡慧㩮⼼慬敢㹬਍††††††††††猼汥捥⁴摩∽慰慳杮湡•慮敭∽慰慳杮湡㸢਍††††††††††††漼瑰潩⁮慶畬㵥∢倾汩桩倠獡湡慧㱮漯瑰潩㹮਍††††††††††††ℼⴭ传瑰潩獮愠慫⁮楤獩⁩汯桥䨠癡卡牣灩⁴ⴭാ †††††††††㰠猯汥捥㹴਍††††††††⼼楤㹶਍††††††††搼癩挠慬獳∽潦浲札潲灵㸢਍††††††††††氼扡汥映牯∽瑳瑡獵歟汥慵杲彡祴数㸢瑓瑡獵䬠汥慵杲㩡⼼慬敢㹬਍††††††††††猼汥捥⁴摩∽瑳瑡獵歟汥慵杲彡祴数•慮敭∽瑳瑡獵歟汥慵杲彡祴数•敲畱物摥ാ †††††††††††㰠灯楴湯瘠污敵∽㸢楐楬⁨瑓瑡獵䬠汥慵杲㱡漯瑰潩㹮਍††††††††††††漼瑰潩⁮慶畬㵥愢慮⁫慫摮湵≧䄾慮⁫態摮湵㱧漯瑰潩㹮਍††††††††††††漼瑰潩⁮慶畬㵥洢湥湡畴㸢敍慮瑮㱵漯瑰潩㹮਍††††††††††††漼瑰潩⁮慶畬㵥氢汥桵牵㸢敌畬畨㱲漯瑰潩㹮਍††††††††††⼼敳敬瑣ാ †††††††㰠搯癩ാ †††††††㰠畢瑴湯琠灹㵥猢扵業≴匾浩慰⁮慄慴⼼畢瑴湯ാ †††††㰠是牯㹭਍††††††搼癩椠㵤洢獥慳敧㸢⼼楤㹶਍††††⼼敳瑣潩㹮਍††⼼慭湩ാ †㰠捳楲瑰猠捲∽獪是物扥獡ⵥ潣普杩樮≳㰾猯牣灩㹴਍††猼牣灩⁴牳㵣樢⽳捳楲瑰樮≳㰾猯牣灩㹴਍††猼牣灩⁴牳㵣樢⽳摡業⹮獪㸢⼼捳楲瑰ാ㰊戯摯㹹਍⼼瑨汭㰾振湯整瑮ാ㰊慰慲敭整⁲慮敭∽楦敬慐桴㸢㩥停潲敹⁫敷⁢楓獬汩桡䭜汥慵杲歡屵摡業⹮瑨汭
